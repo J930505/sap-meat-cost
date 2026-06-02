@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ mapping });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "新增分類設定失敗。" }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return NextResponse.json({ error: `新增分類設定失敗：${detail}` }, { status: 500 });
   }
 }

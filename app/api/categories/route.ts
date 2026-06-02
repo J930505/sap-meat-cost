@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ category: savedCategory, categories });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "新增分類失敗。" }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return NextResponse.json({ error: `新增分類失敗：${detail}` }, { status: 500 });
   }
 }

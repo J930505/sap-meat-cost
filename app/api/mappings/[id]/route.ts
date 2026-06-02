@@ -30,7 +30,8 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     return NextResponse.json({ mapping });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "更新分類設定失敗。" }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return NextResponse.json({ error: `更新分類設定失敗：${detail}` }, { status: 500 });
   }
 }
 
@@ -48,7 +49,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     return NextResponse.json({ mapping });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "停用分類設定失敗。" }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return NextResponse.json({ error: `切換分類設定失敗：${detail}` }, { status: 500 });
   }
 }
 
@@ -64,6 +66,7 @@ export async function DELETE(_request: NextRequest, { params }: { params: { id: 
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "刪除分類設定失敗。" }, { status: 500 });
+    const detail = error instanceof Error ? error.message : "unknown_error";
+    return NextResponse.json({ error: `刪除分類設定失敗：${detail}` }, { status: 500 });
   }
 }
